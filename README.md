@@ -23,11 +23,11 @@
 I built GameLogger for my own gaming PC, to see how my games really run and to test my overclocks properly. It was
 never meant to be shared, but people on Reddit kept asking for it, so I've put it on GitHub as open source.
 
-Because it grew around my own setup, it may have things you don't use or need. You can hide any part of it from
-**Settings, This PC**, or change the code however you like. It's free, and it's yours to improve, change, strip
+Because it grew around my own setup, it may have things you don't use or need. It switches off any feature your
+hardware can't support (parts that need an NVIDIA card, MSI Afterburner or a connector sensor, for example), so
+you only see what works on your PC. You can also hide any part of it from **Settings, This PC**, or change the code
+however you like. It's free, and it's yours to improve, change, strip
 down or build on: fork it, make it your own, and send improvements back if you want to.
-
-It's a hobby project, so there's no guaranteed support, but [issues](../../issues) and pull requests are welcome.
 
 ## Features
 
