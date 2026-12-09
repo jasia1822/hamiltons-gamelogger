@@ -69,8 +69,8 @@ you play), 3 GB free on `C:`, and an NVIDIA or AMD Radeon card (Intel graphics c
 [MSI Afterburner](https://www.msi.com/Landing/afterburner/graphics-cards) is optional, for profiles, FPS caps and Clock sweep.
 
 > [!NOTE]
-> If **Smart App Control** blocks Setup, there's no "Run anyway": it only allows signed apps. You can build the
-> installers yourself instead (see [below](#build-the-installers)).
+> If **Smart App Control** blocks Setup, there's no "Run anyway": it only allows signed apps, and GameLogger's
+> installers aren't signed with a paid certificate, so it can't be installed while Smart App Control is on.
 
 **Updating:** run the Update from the newest release (about 10 seconds), or Setup again. Sessions, settings and
 Clock sweep results are kept. **Removing:** Windows Settings, Apps, Hamiltons GameLogger, Uninstall. It asks before
