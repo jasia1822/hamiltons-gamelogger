@@ -72,7 +72,8 @@ def main():
     tools = [d for d in sorted((sdk / "build-tools").iterdir(), key=lambda d: ver_key(d.name), reverse=True)
              if all((d / f).is_file() for f in (f"aapt2{EXE}", f"d8{BAT}", f"zipalign{EXE}", f"apksigner{BAT}"))]
     plats = [d for d in sorted((sdk / "platforms").iterdir(), key=lambda d: ver_key(d.name), reverse=True)
-             if (d / "android.jar").is_file() and ver_key(d.name)[0] >= 26]
+             if (d / "android.jar").is_file() and ver_key(d.name)[0] >= 26
+             and re.fullmatch(r"android-\d+(\.\d+)?", d.name)]          # released platforms, not betas or previews
     if not tools or not plats:
         say(f"The Android app wasn't built: the SDK in {sdk} has no " + ("build-tools" if not tools else "platform (android-26 or newer)"))
         return MISSING
