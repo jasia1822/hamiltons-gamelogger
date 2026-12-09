@@ -52,9 +52,9 @@ It's a hobby project, so there's no guaranteed support, but [issues](../../issue
 
    | Download | For |
    |---|---|
-   | `Hamiltons GameLogger 3.0.0 Setup.zip` | NVIDIA cards (GTX 10 series or newer) |
-   | `Hamiltons GameLogger 3.0.0 Setup (AMD).zip` | AMD Radeon cards (RX 400 series or newer) |
-   | `Hamiltons GameLogger 3.0.0 Update.zip` | Updating an existing install, keeping everything |
+   | `Hamiltons-GameLogger-3.0.0-Setup-NVIDIA.zip` | NVIDIA cards (GTX 10 series or newer) |
+   | `Hamiltons-GameLogger-3.0.0-Setup-AMD.zip` | AMD Radeon cards (RX 400 series or newer) |
+   | `Hamiltons-GameLogger-3.0.0-Update.zip` | Updating an existing install, keeping everything |
 
 2. Unzip it and run the Setup inside. Setup isn't signed with a paid certificate, so Windows may say
    *"Windows protected your PC"*: click **More info**, then **Run anyway**.

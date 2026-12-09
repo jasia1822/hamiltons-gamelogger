@@ -1,6 +1,6 @@
 # Builds all three installers one after the other (NVIDIA Setup, AMD Setup, Update) into installer\Output, then
 # zips each with its READ ME FIRST, ready to attach to a GitHub release:
-#   Hamiltons GameLogger <version> Setup.zip, ... Setup (AMD).zip, ... Update.zip  (+ SHA256SUMS.txt)
+#   Hamiltons-GameLogger-<version>-Setup-NVIDIA.zip, ...-Setup-AMD.zip, ...-Update.zip  (+ SHA256SUMS.txt)
 # The Android app (phone\android) is built first when a JDK and the Android SDK are there (see build_apk.py).
 # -Fetch runs fetch-bundle.ps1 first. Nothing is installed on this PC.
 param([switch]$Fetch)
@@ -56,9 +56,9 @@ Build "$name Update" @('-Update')
 
 Write-Host ""
 Write-Host "==== zips" -ForegroundColor Cyan
-$z1 = Join-Path $out "$name $ver Setup.zip"
-$z2 = Join-Path $out "$name $ver Setup (AMD).zip"
-$z3 = Join-Path $out "$name $ver Update.zip"
+$z1 = Join-Path $out "$($name -replace ' ', '-')-$ver-Setup-NVIDIA.zip"
+$z2 = Join-Path $out "$($name -replace ' ', '-')-$ver-Setup-AMD.zip"
+$z3 = Join-Path $out "$($name -replace ' ', '-')-$ver-Update.zip"
 Zip $z1 @{ "$name Setup.exe" = (Join-Path $out "$name Setup.exe"); 'READ ME FIRST.txt' = (Join-Path $here 'files\READ ME FIRST.txt') }
 Zip $z2 @{ "$name Setup (AMD).exe" = (Join-Path $out "$name Setup (AMD).exe"); 'READ ME FIRST.txt' = (Join-Path $here 'files-amd\READ ME FIRST.txt') }
 Zip $z3 @{ "$name Update.exe" = (Join-Path $out "$name Update.exe"); 'READ ME FIRST.txt' = (Join-Path $here 'files-update\READ ME FIRST.txt') }
