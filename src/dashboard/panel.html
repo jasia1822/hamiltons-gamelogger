@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GameLogger</title>
+<link rel="icon" href="/assets/icon-192.png">
+<meta name="theme-color" content="#0e1115">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body class="panel">
+<div class="pwrap">
+  <header class="phead">
+    <img src="/assets/icon-192.png" alt=""><span class="pbrand">GameLogger</span>
+    <span class="pver" id="ver"></span>
+  </header>
+
+  <div class="perr hide" id="err"><span id="errTxt"></span><button class="btn ghost" id="errX" aria-label="Dismiss">Dismiss</button></div>
+
+  <section class="power" aria-live="polite">
+    <div class="shift" id="shift" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <button class="pbtn" id="pbtn" aria-label="Turn GameLogger on">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <g class="ticks" id="ticks"></g>
+        <circle class="track" cx="100" cy="100" r="84"/>
+        <circle class="ring" cx="100" cy="100" r="84" pathLength="100"/>
+        <g class="glyph"><path d="M100 60v38"/><path d="M77 73a39 39 0 1 0 46 0"/></g>
+      </svg>
+    </button>
+    <div class="ptitle" id="ptitle">Checking</div>
+    <div class="psub" id="psub"></div>
+    <div class="pmeta" id="pmeta"></div>
+  </section>
+
+  <section class="prows" id="rows"></section>
+
+  <section class="pblock" id="profBlock">
+    <label class="plabel" for="prof">Overclock profile for your next game <span class="info" data-tip="A label for your current GPU overclock or undervolt (for example MSI Afterburner Profile 1–5 or Stock). Tagging sessions lets you compare FPS, power, and stability between profiles." tabindex="0" role="button" aria-label="About overclock profiles">i</span></label>
+    <div class="prow2"><select id="prof"></select><button class="btn" id="newProf">New</button></div>
+    <form class="newprof hide" id="npForm"><input type="text" id="npName" maxlength="60" placeholder="Name, e.g. Curve 1.00 V +3000 mem" aria-label="New profile name">
+      <button class="btn primary" type="submit">Add</button><button class="btn ghost" type="button" id="npX">Cancel</button></form>
+  </section>
+
+  <a class="plast hide" id="last" href="#"></a>
+
+  <section class="pacts">
+    <button class="btn primary" id="openDash">Open dashboard</button>
+    <button class="btn hide" id="openLive">Live view</button>
+  </section>
+
+  <section class="pdoc hide" id="doc"></section>
+
+  <footer class="pfoot">
+    <span><button class="linkbtn" id="check">Check setup</button> <span class="info" data-tip="Checks that HWiNFO, PresentMon, your benchmark hotkey, and your game folders are all set up properly (turn GameLogger off first)." tabindex="0" role="button" aria-label="About check setup">i</span></span>
+    <span>Closing this window doesn't change anything.</span>
+  </footer>
+</div>
+<script src="panel.js"></script>
+</body>
+</html>

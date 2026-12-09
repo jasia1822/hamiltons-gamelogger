@@ -1,0 +1,44 @@
+Hamiltons GameLogger 3.0 (AMD edition) - read me first
+======================================================
+
+GameLogger records how every game you play runs (frame rate, smoothness, stutter, temperatures and power)
+and shows it all on your own dashboard. This is the edition for AMD Radeon graphics cards (RX 400 series
+or newer).
+
+To install it
+-------------
+  1. Double-click "Hamiltons GameLogger Setup (AMD).exe".
+  2. If Windows says "Windows protected your PC", click "More info", then "Run anyway".
+     (Setup isn't signed with a paid certificate, so Windows doesn't know it yet.)
+  3. Click Yes when Windows asks to let it make changes.
+  4. Click Next. That's it: Setup asks nothing about your PC.
+
+Setup brings everything with it: Python, PresentMon, hdrfix, HDRScopes (live HDR scopes, under Tools in the
+dashboard) and HWiNFO (the free sensor app GameLogger reads). If you already have HWiNFO it's left as it is.
+
+Already have GameLogger?
+------------------------
+Run "Hamiltons GameLogger Update.exe" (a small download) and click Update: it takes about 10 seconds. Or run this
+Setup again, which does the same and also repairs anything missing. Either way your sessions and settings
+are kept.
+
+Then just play
+--------------
+Each session appears on the dashboard a few seconds after you quit the game. The GameLogger icon on your
+desktop switches it on or off and opens the dashboard. The dashboard's Guide page explains every number,
+and Ctrl+K finds anything.
+
+Electricity price, power supply and the rest are optional: Settings, Power & Cost.
+
+Something not working?
+----------------------
+Open GameLogger from its desktop icon, switch it off and click "Check setup". Anything it can fix itself
+gets a button next to it. Still stuck? In the dashboard: Settings, "Save a help file". It puts one zip on
+your desktop; attach that to an issue on Hamiltons GameLogger's GitHub page. It has GameLogger's logs and settings, not
+your games, saves or recordings.
+
+To remove it: Windows Settings, Apps, Hamiltons GameLogger, Uninstall. It asks before deleting your saved sessions.
+
+The NVIDIA edition's extras (Clock sweep, Update DLSS, SCSKiller and Afterburner
+profiles) need an NVIDIA card, so they aren't in this edition. Tune your card in AMD Software: Adrenalin
+Edition; the Overclock lab compares the profiles you play on.

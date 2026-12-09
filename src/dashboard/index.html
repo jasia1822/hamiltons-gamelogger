@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hamiltons GameLogger</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/assets/icon-192.png">
+<meta name="theme-color" content="#0f1318">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="GameLogger">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fx.css">
+<link rel="stylesheet" href="pages2.css">
+<!-- this device's look before the first paint (theme, pure black, accent, side panel, backdrop, motion), so nothing
+     flashes or jumps while the page loads; fx.js applies the same again once it's running -->
+<script>(function () { try {
+  var S = localStorage, h = document.documentElement, mm = function (q) { return !!(window.matchMedia && matchMedia(q).matches); };
+  var t = S.getItem('gl-theme'), L = t ? t === 'light' : mm('(prefers-color-scheme: light)'), m = S.getItem('gl-motion'), a = S.getItem('gl-accent-now');
+  if (t) h.dataset.theme = t;
+  h.classList.toggle('is-light', L); h.classList.toggle('is-oled', !L && S.getItem('gl-oled') === 'on');
+  h.classList.toggle('rail-mini', S.getItem('gl-rail') === 'mini'); h.classList.toggle('no-ambient', S.getItem('gl-ambient') === 'off');
+  h.dataset.motion = m === 'full' || m === 'reduced' || m === 'off' ? m : mm('(prefers-reduced-motion: reduce)') ? 'off' : 'full';
+  if (a) { a = a.split('|'); h.style.setProperty('--accent', a[L ? 1 : 0]); h.style.setProperty('--accent-ink', a[L ? 3 : 2]); }
+} catch (e) { } })();</script>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="rail-top">
+      <a class="brand" href="#/"><img src="/assets/icon-192.png" alt=""><span class="bt"><span class="bt-pre">Hamiltons</span>GameLogger</span></a>
+      <button type="button" class="rail-tog" id="railTog" title="Collapse or expand the side panel (Ctrl+B)" aria-label="Collapse or expand the side panel"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/><path d="M20 5v14" opacity=".45"/></svg></button>
+    </div>
+    <div class="tv-quick hide" id="tvQuick" data-feature="tv" aria-label="TV quick controls">
+      <button type="button" class="tvq-btn tvq-on" id="tvQuickOn" title="Turn TV on &amp; switch to PC">TV on</button>
+      <button type="button" class="tvq-btn tvq-vol" id="tvQuickVolDn" title="TV volume down" aria-label="TV volume down">−</button>
+      <button type="button" class="tvq-btn tvq-vol" id="tvQuickVolUp" title="TV volume up" aria-label="TV volume up">+</button>
+    </div>
+    <a class="state" id="state" href="#/live"><span class="dot"></span><span><b>Connecting</b></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/" data-nav="overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="lbl">Overview</span></a>
+      <a href="#/live" data-nav="live"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg><span class="lbl">Live</span><span class="dot rec live-dot hide"></span></a>
+      <a href="#/games" data-nav="games"><svg viewBox="0 0 24 24"><path d="M7 10h4M9 8v4"/><circle cx="15.5" cy="10" r=".6"/><circle cx="17.5" cy="12" r=".6"/><path d="M6.5 5h11a4 4 0 0 1 3.9 3.1l1 4.6a3 3 0 0 1-5.2 2.6L15.5 13h-7l-1.7 2.3a3 3 0 0 1-5.2-2.6l1-4.6A4 4 0 0 1 6.5 5z"/></svg><span class="lbl">Games</span></a>
+      <a href="#/sessions" data-nav="sessions"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r=".6"/><circle cx="4" cy="12" r=".6"/><circle cx="4" cy="18" r=".6"/></svg><span class="lbl">Sessions</span></a>
+      <a href="#/recap" data-nav="recap"><svg viewBox="0 0 24 24"><path d="M11 3.5l1.9 5 5 1.9-5 1.9-1.9 5-1.9-5-5-1.9 5-1.9z"/><path d="M18.5 14.5l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/></svg><span class="lbl">Recap</span></a>
+      <a href="#/milestones" data-nav="milestones"><svg viewBox="0 0 24 24"><path d="M8 2.5h8l-2.7 6.7M8 2.5l2.7 6.7"/><circle cx="12" cy="15" r="6.2"/><path d="M12 12.2l.85 1.75 1.9.27-1.38 1.33.33 1.9L12 16.55l-1.7.9.33-1.9-1.38-1.33 1.9-.27z"/></svg><span class="lbl">Milestones</span></a>
+      <a href="#/screenshots" data-nav="screenshots"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span class="lbl">Screenshots</span></a>
+      <a href="#/lab" data-nav="lab"><svg viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span class="lbl">Overclock lab</span></a>
+      <a href="#/sweep" data-nav="sweep" data-feature="clocksweep"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-4M10 2h4M12 2v3"/></svg><span class="lbl">Clock sweep</span></a>
+      <a href="#/health" data-nav="health"><svg viewBox="0 0 24 24"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 22l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/><path d="M3.5 12h4l1.5-3 3 6 1.5-3h7"/></svg><span class="lbl">Health</span></a>
+      <a href="#/alarms" data-nav="alarms"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="lbl">Alarms</span></a>
+      <a href="#/settings" data-nav="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="lbl">Settings</span></a>
+      <a href="#/guide" data-nav="guide"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span class="lbl">Guide</span></a>
+    </nav>
+    <div class="tower" aria-label="Your games">
+      <div class="tower-h"><span>Your games</span><span>1% low<span class="info" data-tip="The frame rate of your slowest 1% of frames from your last session in each game. Tracks how smooth a game feels much better than average FPS." tabindex="0" role="button" aria-label="About 1% low">i</span></span></div>
+      <div id="tower"></div>
+    </div>
+    <div class="rail-foot">
+      <div class="row">
+        <button class="btn ghost" id="searchBtn" title="Search (Ctrl+K)" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Search</span><kbd class="kbd">Ctrl K</kbd></button>
+        <button class="btn ghost" id="helpKeysBtn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">?</button>
+        <button class="btn ghost" id="themeBtn" title="Light or dark" aria-label="Switch light or dark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      </div>
+      <div class="launch hide" id="launchers" aria-label="Open a tool"></div>
+    </div>
+  </aside>
+  <main id="app" aria-live="polite"></main>
+</div>
+<script src="charts.js"></script>
+<script src="qr.js"></script>
+<script src="core.js"></script>
+<script src="fx.js"></script>
+<script src="pages.js"></script>
+<script src="playtime.js"></script>
+<script src="recap.js"></script>
+<script src="appearance.js"></script>
+<script src="milestones.js"></script>
+<script src="guide.js"></script>
+<script src="whatsnew.js"></script>
+<script src="session.js"></script>
+<script src="lab.js"></script>
+<script src="curves.js"></script>
+<script src="gamesetup.js"></script>
+<script src="sweep.js"></script>
+<script src="stability.js"></script>
+<script src="alarms.js"></script>
+<script src="screenshots.js"></script>
+<script src="share.js"></script>
+<script>boot();</script>
+</body>
+</html>

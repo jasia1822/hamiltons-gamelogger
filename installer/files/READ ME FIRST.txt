@@ -1,0 +1,46 @@
+Hamiltons GameLogger 3.0 - read me first
+========================================
+
+GameLogger records how every game you play runs (frame rate, smoothness, stutter, temperatures and power)
+and shows it all on your own dashboard. It needs an NVIDIA graphics card (GTX 10 series or newer).
+
+To install it
+-------------
+  1. Double-click "Hamiltons GameLogger Setup.exe".
+  2. If Windows says "Windows protected your PC", click "More info", then "Run anyway".
+     (Setup isn't signed with a paid certificate, so Windows doesn't know it yet.)
+  3. Click Yes when Windows asks to let it make changes.
+  4. Untick any extras you don't want, then click Next. That's it: Setup asks nothing about your PC.
+
+Setup brings everything with it: Python, PresentMon, hdrfix, HDRScopes (live HDR scopes, under Tools in the
+dashboard) and HWiNFO (the free sensor app GameLogger reads), plus the extras you leave ticked. Apps you already
+have are never reinstalled (HWiNFO may be set to open straight to its sensors).
+
+MSI Afterburner isn't inside Setup (its licence doesn't allow that). For Afterburner profiles, FPS caps and
+Clock sweep, get it from MSI: the "Get MSI Afterburner" button in GameLogger opens its page.
+
+Already have GameLogger?
+------------------------
+Run "Hamiltons GameLogger Update.exe" (a small download) and click Update: it takes about 10 seconds. Or run this
+Setup again, which does the same and also repairs anything missing. Either way your sessions, settings,
+Clock sweep results and helper apps are kept.
+
+If you left RHI ticked, it opens near the end and looks through all your games for the first time. That
+can take several minutes and its list stays grey until it's done: leave it open until your games appear.
+
+Then just play
+--------------
+Each session appears on the dashboard a few seconds after you quit the game. The GameLogger icon on your
+desktop switches it on or off and opens the dashboard. The dashboard's Guide page explains every number,
+and Ctrl+K finds anything.
+
+Electricity price, power supply and the rest are optional: Settings, Power & Cost.
+
+Something not working?
+----------------------
+Open GameLogger from its desktop icon, switch it off and click "Check setup". Anything it can fix itself
+gets a button next to it. Still stuck? In the dashboard: Settings, "Save a help file". It puts one zip on
+your desktop; attach that to an issue on Hamiltons GameLogger's GitHub page. It has GameLogger's logs and settings, not
+your games, saves or recordings.
+
+To remove it: Windows Settings, Apps, Hamiltons GameLogger, Uninstall. It asks before deleting your saved sessions.

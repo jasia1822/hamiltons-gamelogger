@@ -1,0 +1,58 @@
+# Builds the three installers on GitHub's Windows machines, to check that a change still builds. Runs on every pull
+# request and when you press "Run workflow" on the Actions tab; the zips are kept as a download on the run's page.
+# Releases are made from installers built and tested on the maintainer's PC (installer\MAKE RELEASE.bat).
+name: Build installers
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # the Android app: Java 17 here, the Android SDK comes with GitHub's Windows machines. Optional repository secrets
+      # GL_APK_KEYSTORE_B64 (base64 of phone\android\signing\gamelogger.keystore) and GL_APK_KEYSTORE_PASS sign it with
+      # your key; without them each build gets a new key and phones have to uninstall the app before updating it.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Signing key for the Android app
+        env:
+          KS: ${{ secrets.GL_APK_KEYSTORE_B64 }}
+        shell: pwsh
+        run: |
+          if (-not $env:KS) { Write-Host "No GL_APK_KEYSTORE_B64 secret: the Android app gets a new signing key"; exit 0 }
+          New-Item -ItemType Directory -Force phone\android\signing | Out-Null
+          [IO.File]::WriteAllBytes("$PWD\phone\android\signing\gamelogger.keystore", [Convert]::FromBase64String($env:KS))
+
+      - name: Install Inno Setup 6
+        run: choco install innosetup --no-progress -y
+
+      - name: Download the apps Setup carries
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File installer\fetch-bundle.ps1
+
+      - name: Build the Android app, Setup (NVIDIA), Setup (AMD) and Update
+        env:
+          GL_APK_KEYSTORE_PASS: ${{ secrets.GL_APK_KEYSTORE_PASS }}
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File installer\make-release.ps1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installers
+          path: |
+            installer/Output/*.zip
+            installer/Output/SHA256SUMS.txt

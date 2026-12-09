@@ -1,0 +1,11 @@
+# Text files are stored with LF and checked out with the line endings Windows tools expect
+* text=auto
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.iss text eol=crlf
+*.txt text eol=crlf
+*.png binary
+*.ico binary
+*.jpg binary
+*.zip binary
+*.keystore binary

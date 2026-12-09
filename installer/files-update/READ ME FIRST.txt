@@ -1,0 +1,17 @@
+Hamiltons GameLogger 3.0 update - read me first
+===============================================
+
+For anyone who already has GameLogger from its Setup (NVIDIA or AMD edition).
+
+  1. Double-click "Hamiltons GameLogger Update.exe".
+  2. If Windows says "Windows protected your PC", click "More info", then "Run anyway".
+  3. Click Yes when Windows asks to let it make changes, then click Update.
+
+It takes about 10 seconds: it closes GameLogger (a game being recorded is saved first), swaps in the new
+version and switches it back on. Your sessions, settings, Clock sweep results and helper apps are kept, and
+the version before is saved in C:\GameLogger\setup in case anything goes wrong.
+
+
+New in 3.0: a redesigned dashboard with recap slides, a trophy cabinet, a full Guide and share cards;
+light, dark or OLED black looks; Ctrl+K to find anything; sessions grouped by day; automatic FPS caps;
+and on NVIDIA cards, curve history in the Overclock lab.

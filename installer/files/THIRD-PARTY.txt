@@ -1,0 +1,37 @@
+Apps and libraries that come with Hamiltons GameLogger Setup
+============================================================
+
+Each one is included unmodified, under its own licence. Setup only installs an app if it isn't on the PC
+already, and never reinstalls one that is. GameLogger itself is GPL-3.0 (see LICENSE on its GitHub page).
+
+HWiNFO 8.60 - REALiX s.r.o., https://www.hwinfo.com
+  Freeware, free to distribute in unmodified form. Licence: https://www.hwinfo.com/files/license.pdf
+
+RHI 2.9.6.2 - RankFTW
+  GPL-3.0. Source: https://github.com/RankFTW/RHI/tree/RHI-2.9.6.2
+
+SCSKiller 1.4.9 - The SCSKiller authors (BlueHeisenberg)
+  GPL-3.0 with additional permissions. Source: https://github.com/BlueHeisenberg/SCSKiller/tree/v1.4.9
+
+PresentMon 2.6.0 - Intel, https://github.com/GameTechDev/PresentMon
+  MIT licence.
+
+hdrfix 1.0.5 - Brion Vibber, https://github.com/bvibber/hdrfix
+  MIT licence. Converts HDR screenshots (.jxr) into SDR PNG copies for sharing.
+
+HDRScopes 1.0.7 - Mario Kotlar (Shadetail), https://github.com/Shadetail/HDRScopes
+  GPL-3.0. Live HDR scopes (waveform, histogram, vectorscope, peak nits); open it from Tools in GameLogger.
+  Its source code is beside it in tools\HDRScopes\source (without the README's screenshots, to keep it small).
+
+Python 3.12.10 (embeddable) - Python Software Foundation, https://www.python.org
+  PSF License Agreement: https://docs.python.org/3.12/license.html
+  With these packages from PyPI: numpy (BSD-3-Clause), psutil (BSD-3-Clause), Pillow (MIT-CMU),
+  pystray (LGPL-3.0, its source is the .py files in python\Lib\site-packages\pystray), six (MIT).
+
+Not included
+------------
+MSI Afterburner (with RivaTuner Statistics Server) isn't redistributable, so it isn't inside Setup. Get it from
+MSI: https://www.msi.com/Landing/afterburner/graphics-cards
+mVolt+ (https://github.com/b00nz/mVolt) has no licence on its page, so it isn't inside Setup. On RTX 50 cards,
+if you tick it, Setup downloads the latest release from its own GitHub page.
+3DMark is a Steam app; GameLogger's Clock sweep page has a button that opens it on Steam.

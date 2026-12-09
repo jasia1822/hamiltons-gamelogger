@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GameLogger on your phone</title>
+<link rel="icon" href="/assets/icon-192.png">
+<meta name="theme-color" content="#0f1318">
+<!-- What the QR code in Settings, Phone app opens on a phone: the steps for Android (the GameLogger app) or iPhone
+     (Add to Home Screen), with this PC's address filled in. No scripts or fonts from anywhere else. -->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #0f1318; color: #e6edf3; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 520px; margin: 0 auto; padding: 26px 20px 40px; }
+  .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
+  .brand img { width: 34px; height: 34px; }
+  .brand small { display: block; font-size: 10px; font-weight: 600; letter-spacing: .12em; opacity: .6; }
+  .brand b { font-size: 18px; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  p { margin: 0 0 12px; color: #b4c0ce; }
+  .step { background: #171d26; border: 1px solid #253041; border-radius: 14px; padding: 16px; margin: 14px 0; }
+  .step h2 { font-size: 16px; margin: 0 0 8px; display: flex; gap: 10px; align-items: center; }
+  .n { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #2f6fed; color: #fff; font-size: 13px; display: grid; place-items: center; }
+  .btn { display: block; text-align: center; text-decoration: none; font-weight: 600; padding: 13px 16px; border-radius: 10px;
+         background: #253041; color: #e6edf3; margin: 10px 0 4px; }
+  .btn.primary { background: #2f6fed; color: #fff; }
+  .small { font-size: 13.5px; color: #8f9cad; margin: 8px 0 0; }
+  .addr { font-family: ui-monospace, Consolas, monospace; background: #0b0f14; border: 1px solid #253041; border-radius: 8px; padding: 2px 7px; color: #e6edf3; }
+  .note { background: #2a2113; border: 1px solid #5a4317; color: #f1d39a; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin: 10px 0; }
+  .hide { display: none; }
+  hr { border: 0; border-top: 1px solid #253041; margin: 26px 0 18px; }
+  a { color: #7fb0ff; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="/assets/icon-192.png" alt=""><div><small>HAMILTONS</small><b>GameLogger</b></div></div>
+  <h1>GameLogger on your phone</h1>
+  <p>Live stats while you play, screenshots and the in-game HUD, plus your games and sessions, from the PC at <span class="addr" id="host"></span>.</p>
+
+  <section id="android" class="hide">
+    <div id="noapp" class="note hide">The GameLogger app isn't on this phone yet: do step 1 first, then tap Connect again.</div>
+    <div id="withApk">
+      <div class="step">
+        <h2><span class="n">1</span>Install the GameLogger app</h2>
+        <a class="btn" href="/api/phone/app.apk" download="GameLogger.apk">Download the app</a>
+        <p class="small">It comes straight from your PC, not an app store, so Android asks a few things on the way:
+          if Chrome warns about the file, tap <b>Download anyway</b>. Open it, and when asked, allow Chrome to install apps.
+          If Play Protect pops up, choose <b>Install anyway</b> (it may be under More details).
+          On newer Samsung phones, if <b>Auto Blocker</b> stops the install, tap <b>Use GameLogger in Chrome</b> below instead.</p>
+      </div>
+      <div class="step">
+        <h2><span class="n">2</span>Connect it to this PC</h2>
+        <a class="btn primary" id="connect" href="#">Connect</a>
+        <p class="small">Or open the app and type <span class="addr" id="host2"></span>.</p>
+      </div>
+      <p class="small">Rather not install anything? <a href="/#/live">Use GameLogger in Chrome</a>, then tap &#8942; and <b>Add to Home screen</b>.</p>
+    </div>
+    <div id="noApk" class="hide">
+      <div class="step">
+        <h2><span class="n">1</span>Open GameLogger</h2>
+        <a class="btn primary" href="/#/live">Open GameLogger</a>
+      </div>
+      <div class="step">
+        <h2><span class="n">2</span>Put it on your Home screen</h2>
+        <p>In Chrome, tap &#8942; (top right), then <b>Add to Home screen</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="iphone" class="hide">
+    <div class="step">
+      <h2><span class="n">1</span>Open GameLogger</h2>
+      <a class="btn primary" href="/#/live">Open GameLogger</a>
+    </div>
+    <div class="step">
+      <h2><span class="n">2</span>Put it on your Home Screen</h2>
+      <p><b>After GameLogger opens from step 1</b>, tap <b>Share</b> (the square with an arrow), then <b>Add to Home Screen</b>. GameLogger then opens like an app.</p>
+    </div>
+  </section>
+
+  <section id="other" class="hide">
+    <div class="step">
+      <h2><span class="n">1</span>Open GameLogger</h2>
+      <a class="btn primary" href="/#/live">Open GameLogger</a>
+    </div>
+  </section>
+
+  <hr>
+  <p class="small">Works while GameLogger is switched on and this phone is on the same Wi-Fi as the PC.
+    Settings only change on the PC itself.</p>
+</main>
+<script>
+(function () {
+  var ua = navigator.userAgent || '';
+  var android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var host = location.host;
+  document.getElementById('host').textContent = host;
+  document.getElementById('host2').textContent = host;
+  document.getElementById(android ? 'android' : ios ? 'iphone' : 'other').classList.remove('hide');
+  if (location.hash === '#noapp') document.getElementById('noapp').classList.remove('hide');
+  // "Connect" opens the app with this PC's address; Chromium browsers understand intent:// (with #noapp fallback),
+  // while Firefox/DuckDuckGo/other Android browsers open the custom gamelogger:// link directly.
+  var back = location.origin + '/phone#noapp';
+  var chromium = /Chrome|Chromium|EdgA|SamsungBrowser/i.test(ua) && !/Firefox|FxiOS/i.test(ua);
+  document.getElementById('connect').href = chromium
+    ? 'intent://connect?u=' + encodeURIComponent(location.origin) +
+      '#Intent;scheme=gamelogger;package=com.hamiltonsgamelogger.app;S.browser_fallback_url=' + encodeURIComponent(back) + ';end'
+    : 'gamelogger://connect?u=' + encodeURIComponent(location.origin);
+  if (android) {
+    var x = new XMLHttpRequest();
+    x.open('GET', '/api/phone');
+    x.onload = function () {
+      var apk = false;
+      try { apk = !!JSON.parse(x.responseText).apk; } catch (e) { }
+      if (!apk) {
+        document.getElementById('withApk').classList.add('hide');
+        document.getElementById('noApk').classList.remove('hide');
+      }
+    };
+    x.send();
+  }
+})();
+</script>
+</body>
+</html>

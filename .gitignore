@@ -1,0 +1,24 @@
+# downloaded and built at build time (installer\fetch-bundle.ps1, installer\make-release.ps1)
+installer/bundle/
+installer/stage/
+installer/stage-update/
+installer/Output/
+# your own leak check, if you keep one (build.ps1 runs it when it's there)
+installer/leakcheck.py
+__pycache__/
+# made when GameLogger runs from src (sessions, settings, Afterburner history, Clock sweep results)
+src/data/
+src/config.json
+src/ClockSweep/*.json
+src/ClockSweep/*.flag
+src/ClockSweep/*.log
+src/ClockSweep/sweeps/
+src/ClockSweep/stability/
+src/ClockSweep/save-backups/
+src/ClockSweep/launch/
+*.pyc
+*.part
+# the Android app's build, its signing key (keep a backup of it) and a local JDK/SDK if you keep one there
+phone/android/build/
+phone/android/signing/
+phone/android/tools/
