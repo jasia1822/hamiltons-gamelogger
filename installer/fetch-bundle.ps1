@@ -133,7 +133,8 @@ $wh = Join-Path $b 'Python\wheels'
 New-Item -ItemType Directory -Force $wh | Out-Null
 $missing = @($wheels.Keys | Where-Object { -not ((Test-Path (Join-Path $wh $_)) -and (Sha (Join-Path $wh $_)) -eq $wheels[$_]) })
 if ($missing) {
-  $py = if (Get-Command python -ErrorAction SilentlyContinue) { @('python') } elseif (Get-Command py -ErrorAction SilentlyContinue) { @('py', '-3') } else { throw "Python 3 isn't installed (pip is used to fetch the wheels)" }
+  # @(...) keeps a one-item list a list ("python" alone would otherwise be read letter by letter below)
+  $py = @(if (Get-Command python -ErrorAction SilentlyContinue) { 'python' } elseif (Get-Command py -ErrorAction SilentlyContinue) { 'py', '-3' } else { throw "Python 3 isn't installed (pip is used to fetch the wheels)" })
   $pipArgs = @($py | Select-Object -Skip 1) + @('-m', 'pip', 'download', '--disable-pip-version-check', '-q', '--no-deps',
     '--only-binary=:all:', '--platform', 'win_amd64', '--python-version', '3.12', '--implementation', 'cp', '-d', $wh,
     'numpy==2.5.5', 'pillow==13.0.0', 'psutil==7.2.2', 'pystray==0.19.5', 'six==1.17.0')
